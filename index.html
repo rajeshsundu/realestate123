@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real Estate Valuation</title>
+  <link rel="stylesheet" href="https://unpkg.com/modern-normalize/modern-normalize.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://{s}.tile.openstreetmap.org">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Real Estate Valuation</h1>
+      <div class="subtitle">AI-free prototype – deterministic scoring & transparent math</div>
+    </header>
+
+    <section class="controls">
+      <div class="field">
+        <label>Pincode</label>
+        <input id="pincode" placeholder="e.g., 600028" />
+      </div>
+      <div class="field">
+        <label>Land type</label>
+        <select id="landType">
+          <option value="residential">Residential</option>
+          <option value="commercial">Commercial</option>
+          <option value="industrial">Industrial</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Plot size (sqft)</label>
+        <input id="plotSize" type="number" min="0" step="10" placeholder="1200" />
+      </div>
+      <button id="btnEstimate">Get Estimate</button>
+      <span class="hint">Backend must run at <code>http://127.0.0.1:8000</code>.</span>
+    </section>
+
+    <section class="content">
+      <div id="map"></div>
+      <div id="inspector" class="card">
+        <div class="card-header">Estimate</div>
+        <div id="results" class="results">
+          <div class="placeholder">Enter pincode and click Estimate.</div>
+        </div>
+        <div class="card-header">Layers</div>
+        <div class="toggles">
+          <label><input type="checkbox" id="toggleHeat" checked> Price Heat</label>
+          <label><input type="checkbox" id="toggleMomentum" checked> Momentum</label>
+          <label><input type="checkbox" id="toggleConfidence" checked> Confidence</label>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Real Estate Valuation • Prototype</div>
+    </footer>
+  </div>
+
+<script src="main.js"></script>
+</body>
+</html>
